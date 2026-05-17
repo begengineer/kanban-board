@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanban Board</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="6" height="18" rx="1.5"></rect>
+          <rect x="10" y="3" width="6" height="12" rx="1.5"></rect>
+          <rect x="17" y="3" width="4" height="8" rx="1.5"></rect>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Kanban<span>Board</span></h1>
+        <p class="subtitle">drag · organize · ship</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="検索...">
+      </div>
+      <button class="btn btn-ghost" id="addColumnBtn" title="列を追加">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        列を追加
+      </button>
+      <button class="btn btn-ghost" id="exportBtn" title="エクスポート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </button>
+      <button class="btn btn-ghost" id="importBtn" title="インポート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+      </button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </header>
+
+  <main class="board" id="board"></main>
+
+  <!-- Card editor modal -->
+  <div class="modal" id="cardModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h2 id="modalTitle">タスクを追加</h2>
+        <button class="icon-btn" data-close>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body">
+        <label class="field">
+          <span>タイトル</span>
+          <input type="text" id="cardTitle" placeholder="何をしますか？" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>詳細</span>
+          <textarea id="cardDesc" rows="4" placeholder="メモや手順を書く..."></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>優先度</span>
+            <select id="cardPriority">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+              <option value="urgent">緊急</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>期限</span>
+            <input type="date" id="cardDue">
+          </label>
+        </div>
+        <label class="field">
+          <span>タグ <em>(カンマ区切り)</em></span>
+          <input type="text" id="cardTags" placeholder="design, frontend">
+        </label>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn-danger" id="deleteCardBtn" hidden>削除</button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" data-close>キャンセル</button>
+        <button class="btn btn-primary" id="saveCardBtn">保存</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
